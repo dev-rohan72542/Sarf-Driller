@@ -1,0 +1,50 @@
+{
+  "name": "The Root Foundry · مَصْهَرَةُ الجُذُور",
+  "short_name": "Root Foundry",
+  "description": "A cozy Arabic morphology (Sarf) word-minting game with 5-round shifts, Rush Hour, and a full interactive Sarf pattern & conjugation chart.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#152927",
+  "theme_color": "#152927",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Full Sarf Chart",
+      "short_name": "Sarf Chart",
+      "description": "Open the full Forms I–X and 14-person conjugation matrix.",
+      "url": "./index.html#chart",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Foundry Map",
+      "short_name": "Shifts",
+      "description": "Choose a 5-round Arabic morphology shift.",
+      "url": "./index.html#map",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

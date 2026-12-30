@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152927">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Root Foundry">
+  <meta name="description" content="The Root Foundry — a mobile PWA Arabic morphology game with 5-round shifts and a full interactive Sarf pattern &amp; conjugation chart.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23152927'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c99236' stroke-width='7' stroke-dasharray='9 5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e6b95c'/%3E%3Ctext x='32' y='41' font-size='23' text-anchor='middle' fill='%23152927' font-family='serif'%3E%D8%AC%3C/text%3E%3C/svg%3E">
+  <title>The Root Foundry · مَصْهَرَةُ الجُذُور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the foundry</a>
+
+  <div id="app" class="app">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="brandBtn" type="button" aria-label="The Root Foundry — open the foundry map">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="gear-svg">
+              <path d="M27 4h10l1.6 6.2a21 21 0 0 1 4.4 1.8l5.5-3.3 7.1 7.1-3.3 5.5a21 21 0 0 1 1.8 4.4L60 27v10l-6.2 1.6a21 21 0 0 1-1.8 4.4l3.3 5.5-7.1 7.1-5.5-3.3a21 21 0 0 1-4.4 1.8L37 60H27l-1.6-6.2a21 21 0 0 1-4.4-1.8l-5.5 3.3-7.1-7.1 3.3-5.5a21 21 0 0 1-1.8-4.4L4 37V27l6.2-1.6a21 21 0 0 1 1.8-4.4l-3.3-5.5 7.1-7.1 5.5 3.3a21 21 0 0 1 4.4-1.8L27 4Z" />
+              <circle cx="32" cy="32" r="18" />
+            </svg>
+            <span class="brand-letter" lang="ar" dir="rtl">ج</span>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-title">The Root Foundry</span>
+            <span class="brand-sub" lang="ar" dir="rtl">مَصْهَرَةُ الجُذُور</span>
+          </span>
+        </button>
+
+        <div class="hud" id="hud" aria-label="Foundry status">
+          <div class="hud-chip flow-chip" id="flowChip" title="Flow rises with every word minted in a row. Each word pays 10 × flow.">
+            <span class="hud-icon" id="flowIcon" aria-hidden="true"></span>
+            <span class="hud-label">Flow</span>
+            <strong class="hud-value" id="flowValue">×0</strong>
+          </div>
+          <div class="hud-chip gears-chip" id="gearsChip" title="Brass gears: each mistake costs one. Lose all three and the shift stalls.">
+            <span class="hud-label">Gears</span>
+            <span class="gears" id="gearsValue" aria-label="3 gears left"></span>
+          </div>
+          <div class="hud-chip timer-chip" id="timerChip" title="Time left in Rush Hour" hidden>
+            <span class="hud-icon" id="timerIcon" aria-hidden="true"></span>
+            <span class="hud-label">Time</span>
+            <strong class="hud-value" id="timerValue">1:00</strong>
+          </div>
+          <div class="hud-chip coins-chip" id="coinsChip" title="Word coins minted">
+            <span class="hud-icon" id="coinIcon" aria-hidden="true"></span>
+            <span class="hud-label">Coins</span>
+            <strong class="hud-value" id="coinsValue">0</strong>
+          </div>
+        </div>
+
+        <nav class="top-actions" aria-label="Game controls">
+          <button class="btn btn-ghost btn-chart" id="chartBtn" type="button" title="Open the full Sarf Pattern &amp; Conjugation Chart">
+            <span class="btn-icon" id="chartIcon" aria-hidden="true"></span>
+            <span class="btn-label">Sarf Chart</span>
+          </button>
+          <button class="btn btn-ghost btn-codex" id="codexBtn" type="button" title="Open the Pattern Codex">
+            <span class="btn-icon" id="codexIcon" aria-hidden="true"></span>
+            <span class="btn-label">Codex</span>
+          </button>
+          <button class="btn btn-ghost btn-install" id="installBtn" type="button" title="Install app to your home screen" hidden>
+            <span class="btn-icon" id="installIcon" aria-hidden="true"></span>
+            <span class="btn-label">Install</span>
+          </button>
+          <button class="btn btn-icon" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+            <span class="btn-icon" id="soundIcon" aria-hidden="true"></span>
+          </button>
+          <button class="btn btn-icon" id="pauseBtn" type="button" aria-label="Pause shift" title="Pause shift" hidden>
+            <span class="btn-icon" id="pauseIcon" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Foundry map -->
+      <section id="mapScreen" class="screen map-screen" aria-labelledby="mapTitle" hidden>
+        <div class="map-hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> An Arabic morphology game</p>
+            <h1 id="mapTitle" class="hero-title">Mint words.<br><span>Grow a family.</span></h1>
+            <p class="hero-lead">You are the apprentice at a brass-and-steam word foundry. Read the order, choose the pattern mold, fit the root letters, and forge a fully vocalized Arabic word. Every mint grows a new branch.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="continueBtn" type="button">
+                <span id="continueLabel">Start forging</span>
+                <span class="btn-icon" id="continueIcon" aria-hidden="true"></span>
+              </button>
+              <button class="btn btn-ghost btn-lg" id="heroChartBtn" type="button">
+                <span class="btn-icon" id="heroChartIcon" aria-hidden="true"></span>
+                Full Sarf Chart
+              </button>
+              <button class="btn btn-ghost btn-lg" id="howToBtn" type="button">
+                <span class="btn-icon" id="howToIcon" aria-hidden="true"></span>
+                How to play
+              </button>
+            </div>
+            <div class="hero-stats" id="heroStats" aria-label="Your foundry record"></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-sunburst"></div>
+            <div class="hero-medallion">
+              <span class="hero-medallion-kicker">Commission № 28</span>
+              <span class="hero-medallion-word" lang="ar" dir="rtl">مَصْهَرَةُ الجُذُور</span>
+              <span class="hero-medallion-en">THE ROOT FOUNDRY</span>
+              <span class="hero-medallion-stamp">صُغْ</span>
+            </div>
+            <div class="hero-spark s1"></div>
+            <div class="hero-spark s2"></div>
+            <div class="hero-spark s3"></div>
+          </div>
+        </div>
+
+        <div class="map-section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> The foundry floor</p>
+            <h2>Shifts &amp; molds</h2>
+          </div>
+          <p class="map-section-note">Complete a shift to unlock the next. Replay any unlocked shift to sharpen your flow and collect more stars.</p>
+        </div>
+        <div class="shift-grid" id="shiftGrid"></div>
+      </section>
+
+      <!-- Game screen -->
+      <section id="gameScreen" class="screen game-screen" aria-label="Foundry floor" hidden>
+        <div class="game-layout">
+          <div class="machine-column">
+            <div class="shift-banner" id="shiftBanner"></div>
+            <article class="ticket" id="ticket" aria-live="polite"></article>
+            <section class="machine" id="machine" aria-label="The word press">
+              <div class="machine-top">
+                <div class="machine-plaque">
+                  <span class="plaque-rivet"></span>
+                  <span class="plaque-title">The Word Press</span>
+                  <span class="plaque-model">Model 28 · Root &amp; Pattern Works</span>
+                  <span class="plaque-rivet"></span>
+                </div>
+                <div class="machine-status" id="machineStatus" role="status">Choose a mold</div>
+              </div>
+
+              <div class="mold-rack" id="moldRack" aria-label="Pattern molds"></div>
+
+              <div class="press-shell" id="pressShell">
+                <div class="press-gauge" aria-hidden="true">
+                  <div class="gauge-dial" id="gaugeDial">
+                    <span class="gauge-needle"></span>
+                    <span class="gauge-pin"></span>
+                  </div>
+                  <span class="gauge-label">PRESSURE</span>
+                </div>
+                <div class="press-frame">
+                  <div class="press-bolts" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <div class="press-label-row">
+                    <span class="press-label" id="pressLabel">Pattern sockets</span>
+                    <span class="press-mold-name" id="pressMoldName" lang="ar" dir="rtl"></span>
+                  </div>
+                  <div class="press-word" id="pressWord" lang="ar" dir="rtl"></div>
+                  <div class="live-preview" id="livePreview" aria-live="polite"></div>
+                </div>
+                <div class="press-pipe pipe-a" aria-hidden="true"></div>
+                <div class="press-pipe pipe-b" aria-hidden="true"></div>
+                <div class="steam-burst" id="steamBurst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="foundry-note" id="foundryNote" role="status" aria-live="polite" hidden></div>
+
+              <div class="slug-bay">
+                <div class="slug-bay-head">
+                  <span class="slug-bay-title">Root slugs</span>
+                  <span class="slug-bay-help" id="slugHelp">Drag a slug into its socket — or tap a slug, then tap a socket.</span>
+                </div>
+                <div class="slug-tray" id="slugTray" aria-label="Root letters"></div>
+              </div>
+
+              <div class="machine-controls">
+                <button class="btn btn-melt" id="meltBtn" type="button" hidden>
+                  <span class="btn-icon" id="meltIcon" aria-hidden="true"></span>
+                  <span class="melt-copy"><span class="melt-ar" lang="ar" dir="rtl">أَذِبْ</span><span class="melt-en">MELT</span></span>
+                </button>
+                <button class="btn btn-ghost btn-reset" id="resetBtn" type="button" title="Return all root slugs to the tray">
+                  <span class="btn-icon" id="resetIcon" aria-hidden="true"></span>
+                  <span class="btn-reset-label">Clear slugs</span>
+                </button>
+                <button class="btn btn-forge" id="forgeBtn" type="button" disabled>
+                  <span class="forge-lever" aria-hidden="true"><i></i></span>
+                  <span class="forge-copy">
+                    <span class="forge-ar" lang="ar" dir="rtl">صُغْ!</span>
+                    <span class="forge-en">Pull to forge</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="mint-reveal" id="mintReveal" hidden></div>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="panel family-panel" id="familyPanel" aria-labelledby="familyTitle">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-line"></span> This shift</p>
+                  <h2 id="familyTitle">Word family</h2>
+                </div>
+                <span class="family-count" id="familyCount">0 / 4</span>
+              </div>
+              <p class="panel-lead" id="familyLead">Each minted word becomes a leaf on its root’s family tree.</p>
+              <div class="family-tree" id="familyTree"></div>
+              <div class="panel-foot" id="familyFoot"></div>
+            </section>
+
+            <section class="panel rush-panel" id="rushPanel" aria-labelledby="rushTitle" hidden>
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-line"></span> Sixty seconds</p>
+                  <h2 id="rushTitle">Rush ledger</h2>
+                </div>
+                <span class="family-count" id="rushScore">0</span>
+              </div>
+              <div class="rush-clock">
+                <svg viewBox="0 0 120 120" class="rush-ring" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" class="ring-track"></circle>
+                  <circle cx="60" cy="60" r="50" class="ring-fill" id="rushRing"></circle>
+                </svg>
+                <div class="rush-clock-copy">
+                  <strong id="rushTimeBig">1:00</strong>
+                  <span>on the clock</span>
+                </div>
+              </div>
+              <dl class="rush-stats">
+                <div><dt>Best</dt><dd id="rushBest">0</dd></div>
+                <div><dt>Minted</dt><dd id="rushMinted">0</dd></div>
+                <div><dt>Flow</dt><dd id="rushFlow">×0</dd></div>
+              </dl>
+              <p class="panel-lead">Wrong turns cost 3 seconds instead of a gear. Mint as many words as you can before the furnace cools.</p>
+              <ul class="rush-recent" id="rushRecent" aria-label="Recently minted words"></ul>
+            </section>
+
+            <section class="panel tip-panel">
+              <span class="tip-icon" id="tipIcon" aria-hidden="true"></span>
+              <div>
+                <h3>Foundry wisdom</h3>
+                <p id="tipText">A pattern mold tells you what job the word does — doer, place, instrument, or receiver.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <!-- Full-Size Sarf Pattern Chart Screen -->
+      <section id="chartScreen" class="screen chart-screen" aria-labelledby="chartTitle" hidden>
+        <div class="chart-header">
+          <div class="chart-header-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Master Morphology Reference</p>
+            <h1 id="chartTitle" class="chart-title">Full Sarf Pattern Chart</h1>
+            <p class="chart-lead">Explore Forms I–X across every verb &amp; participle slot, full 14-person conjugation, the 6 classical Form I doors, derived nouns, and weak/geminate rules. Tap any cell to inspect &amp; hear it.</p>
+          </div>
+          <div class="chart-header-stats" id="chartStats" aria-label="Chart coverage"></div>
+        </div>
+
+        <div class="chart-tabs" role="tablist" aria-label="Sarf chart sections">
+          <button class="chart-tab is-active" type="button" role="tab" aria-selected="true" data-chart-tab="matrix">
+            <span class="chart-tab-en">Forms I–X Matrix</span>
+            <span class="chart-tab-ar" lang="ar" dir="rtl">الأَوْزَان العَشَرَة</span>
+          </button>
+          <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart-tab="conjugation">
+            <span class="chart-tab-en">14-Person Conjugation</span>
+            <span class="chart-tab-ar" lang="ar" dir="rtl">التَّصْرِيف الكَامِل</span>
+          </button>
+          <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart-tab="nouns">
+            <span class="chart-tab-en">Doors, Nouns &amp; Rules</span>
+            <span class="chart-tab-ar" lang="ar" dir="rtl">الأَبْوَاب وَالمُشْتَقَّات</span>
+          </button>
+        </div>
+
+        <div class="chart-toolbar" id="chartToolbar">
+          <div class="chart-root-group" id="chartRootGroup" aria-label="Select root family"></div>
+          <div class="chart-controls">
+            <label class="chart-search" aria-label="Search patterns or meanings">
+              <span class="chart-search-icon" id="chartSearchIcon" aria-hidden="true"></span>
+              <input id="chartSearchInput" type="search" placeholder="Search Arabic, form, or meaning…" autocomplete="off">
+            </label>
+            <button class="btn btn-ghost chart-tool-btn" id="chartGameOnlyBtn" type="button" aria-pressed="false" title="Highlight or filter game molds">
+              <span class="btn-icon" id="chartFilterIcon" aria-hidden="true"></span>
+              <span>Game molds</span>
+            </button>
+            <button class="btn btn-ghost chart-tool-btn" id="chartQuizBtn" type="button" aria-pressed="false" title="Hide answers and tap cells to reveal">
+              <span class="btn-icon" id="chartQuizIcon" aria-hidden="true"></span>
+              <span>Study veil</span>
+            </button>
+            <button class="btn btn-ghost chart-tool-btn" id="chartDensityBtn" type="button" aria-pressed="false" title="Toggle compact full-width view">
+              <span>Compact</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-legend" id="chartLegend">
+          <span class="legend-item"><i class="legend-dot is-codex"></i> Discovered in your Codex</span>
+          <span class="legend-item"><i class="legend-dot is-game"></i> Playable mold in shifts</span>
+          <span class="legend-item legend-tip">Tip: scroll sideways or tap <strong>Compact</strong> to view all columns. Tap any word to inspect &amp; hear it.</span>
+        </div>
+
+        <div class="chart-body" id="chartBody"></div>
+
+        <aside class="chart-inspector" id="chartInspector" aria-live="polite" hidden>
+          <div class="inspector-main">
+            <div class="inspector-word" id="inspectorWord" lang="ar" dir="rtl"></div>
+            <div class="inspector-copy">
+              <div class="inspector-meta" id="inspectorMeta"></div>
+              <div class="inspector-gloss" id="inspectorGloss"></div>
+              <div class="inspector-note" id="inspectorNote"></div>
+            </div>
+          </div>
+          <div class="inspector-actions">
+            <button class="btn btn-hear" id="inspectorHearBtn" type="button">
+              <span class="btn-icon" id="inspectorHearIcon" aria-hidden="true"></span>
+              Hear it
+            </button>
+            <button class="btn btn-icon" id="inspectorCloseBtn" type="button" aria-label="Close inspector">
+              <span class="btn-icon" id="inspectorCloseIcon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Commission № 28 · The Root Foundry</span>
+      <span class="footer-dot">◆</span>
+      <span>أهلاً بِكَ في المَصْهَرَة</span>
+    </footer>
+
+    <!-- Mobile Sticky Bottom App Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="App navigation">
+      <button class="bottom-nav-btn is-active" type="button" data-nav="map">
+        <span class="bnav-icon" id="bnavMapIcon" aria-hidden="true"></span>
+        <span>Shifts</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" data-nav="play">
+        <span class="bnav-icon" id="bnavPlayIcon" aria-hidden="true"></span>
+        <span>Forge</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" data-nav="chart">
+        <span class="bnav-icon" id="bnavChartIcon" aria-hidden="true"></span>
+        <span>Sarf Chart</span>
+      </button>
+      <button class="bottom-nav-btn" type="button" data-nav="codex">
+        <span class="bnav-icon" id="bnavCodexIcon" aria-hidden="true"></span>
+        <span>Codex</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modalRoot"></div>
+  <div id="dragGhost" class="drag-ghost" hidden aria-hidden="true"></div>
+
+  <script src="content.js"></script>
+  <script src="sarf-data.js"></script>
+  <script src="icons.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
